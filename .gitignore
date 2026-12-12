@@ -55,6 +55,23 @@ cache/console-history.txt
 ignition/deployments/
 coverage.json
 
+# Generated Hardhat files and local presentation exports
+/artifacts/
+/cache/
+/types/ethers-contracts/
+/LinkedIn/
+/CampusPass-*.zip
+/CampusPass-LinkedIn.pdf
+/CampusPass-Onizleme.png
+/05-Kayit.jpg
+/06-Ogrenci-Paneli.jpg
+/07-Bagli-Hesap.jpg
+*.sql.gz
+*.dump
+.env.bak
+/server/.env*
+!/server/.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

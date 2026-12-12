@@ -37,15 +37,16 @@ describe("Faz 9 — Backend API, SIWE Kimlik Doğrulama, Prisma Veri Bütünlü�
   const TEST_DOMAIN = "localhost:5173";
   const TEST_URI = "http://localhost:5173";
 
+  const upcomingDate = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
   const VALID_METADATA_PAYLOAD = {
     description:
       "Monad Testnet üzerinde yüksek performanslı EVM mimarisi, paralel yürütme ve akıllı sözleşme güvenliği eğitimi.",
     community: "Monad Geliştirici Topluluğu",
     category: "Blockchain",
-    date: "2026-12-10",
+    date: upcomingDate,
     startTime: "14:00",
     endTime: "17:30",
-    registrationDeadline: "2026-12-10T12:00",
+    registrationDeadline: `${upcomingDate}T12:00`,
     location: {
       campus: "Merkez Kampüs",
       building: "Mühendislik Fakültesi",
@@ -580,6 +581,17 @@ describe("Faz 9 — Backend API, SIWE Kimlik Doğrulama, Prisma Veri Bütünlü�
     const orgAuth = await loginWithSiwe(app, organizer);
     const attackerAuth = await loginWithSiwe(app, attacker);
 
+    const scheduled = await app.inject({
+      method: "POST",
+      url: "/api/events/1/metadata",
+      headers: {
+        cookie: orgAuth.cookieHeader,
+        [CSRF_HEADER_NAME]: orgAuth.csrfToken,
+      },
+      body: VALID_METADATA_PAYLOAD,
+    });
+    expect(scheduled.status).to.equal(201);
+
     // Saldırgan iptal edemez -> 403
     const forbiddenCancel = await app.inject({
       method: "POST",
@@ -953,7 +965,7 @@ describe("Faz 9 — Backend API, SIWE Kimlik Doğrulama, Prisma Veri Bütünlü�
         resetShared: true,
         envOverride: {
           NODE_ENV: "production",
-          DATABASE_URL: "postgresql://postgres:postgres@127.0.0.1:59999/campuspass",
+          DATABASE_URL: "postgresql://test_user:unused@127.0.0.1:59999/campuspass",
         },
       });
     } catch (err) {

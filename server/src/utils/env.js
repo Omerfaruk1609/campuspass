@@ -20,7 +20,7 @@ const envSchema = z.object({
         val.startsWith("memory://"),
       "DATABASE_URL 'postgresql://' veya 'postgres://' ile başlamalıdır."
     )
-    .default("postgresql://postgres:postgres@localhost:5432/campuspass?schema=public"),
+    .default("postgresql://localhost:5432/campuspass?schema=public"),
   MONAD_CHAIN_ID: z.coerce.number().int().positive().default(10143),
   MONAD_RPC_URL: z
     .string()

@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "test": "hardhat test --no-compile",
-    "test:backend": "hardhat test test/BackendAndIndexer.js --no-compile",
-    "test:postgres": "node server/tests/postgres.integration.test.js",
+    "test": "hardhat test",
+    "test:backend": "hardhat test test/BackendAndIndexer.js",
+    "test:postgres": "node --env-file-if-exists=server/.env server/tests/postgres.integration.test.js",
     "db:validate": "node server/src/utils/prismaSchemaValidator.js",
     "db:generate": "npm --prefix server run db:generate",
     "db:migrate": "npm --prefix server run db:migrate",

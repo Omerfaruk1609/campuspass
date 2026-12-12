@@ -119,8 +119,8 @@ cp server/.env.example server/.env
 ```env
 NODE_ENV=development
 PORT=3001
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/campuspass?schema=public"
-TEST_DATABASE_URL="postgresql://postgres:postgres@localhost:5432/campuspass_test?schema=public"
+DATABASE_URL="postgresql://campuspass_app:APP_PASSWORD@localhost:5432/campuspass?schema=public"
+TEST_DATABASE_URL="postgresql://campuspass_test_user:TEST_PASSWORD@localhost:5432/campuspass_test?schema=public"
 REQUIRE_REAL_POSTGRES="false"
 MONAD_CHAIN_ID=10143
 MONAD_RPC_URL="https://testnet-rpc.monad.xyz"
@@ -132,9 +132,12 @@ SESSION_SECRET="en-az-32-karakterlik-yerel-gelistirme-oturum-anahtari-2026"
 ```
 
 ### 4.4. PostgreSQL Başlatma ve Prisma Migrasyonları
+
+Önce benzersiz bir oturum anahtarı üretin (`node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`). Örnekteki SESSION_SECRET değerini değiştirin. Docker için POSTGRES_PASSWORD ortam değişkenini ayrıca ayarlayın. Sunucu başladıktan sonra uygulama ve test için ayrı giriş rolleri oluşturun, test rolüne yalnızca ayrı test veritabanının sahipliğini verin. APP_PASSWORD ve TEST_PASSWORD alanlarını kendi parolalarınızla değiştirin. Migrasyonları şema sahibiyle çalıştırın ve uygulama rolüne uygulama tablolarında okuma/yazma ve dizilerde kullanım izni verin.
+
 ```bash
 # 1. Docker üzerinde PostgreSQL konteynerini başlatın (ilk kez çalıştırıyorsanız):
-docker run --name campuspass-pg -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=campuspass -p 5432:5432 -d postgres:16-alpine
+docker run --name campuspass-pg -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD -e POSTGRES_DB=campuspass -p 127.0.0.1:5432:5432 -d postgres:16-alpine
 
 # (Konteyner zaten mevcutsa yalnızca başlatın):
 docker start campuspass-pg

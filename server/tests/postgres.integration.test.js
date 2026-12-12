@@ -1,9 +1,8 @@
 import net from "node:net";
-import { env } from "../src/utils/env.js";
 
 /**
  * Gerçek PostgreSQL Entegrasyon Test Koşucusu (Mock/Bellek İçi Testlerden Ayrı)
- * - Yalnızca gerçek bir PostgreSQL sunucusuna (TEST_DATABASE_URL veya DATABASE_URL)
+ * - Yalnızca ayrı bir PostgreSQL test sunucusuna (TEST_DATABASE_URL)
  *   TCP bağlantısı kurulabildiğinde ve @prisma/client hazır olduğunda testleri çalıştırır.
  * - Mevcut veritabanını asla silmez veya sıfırlamaz; izole test chainId (999999) kullanır.
  * - Bağlantı yoksa sahte başarı üretmez; durumu açıkça [ATLANDI] olarak raporlar.
@@ -50,7 +49,19 @@ function checkPostgresPortReachable(databaseUrl, timeoutMs = 2000) {
 
 async function runPostgresIntegrationSuite() {
   console.log("=== CampusPass Gerçek PostgreSQL Entegrasyon Test Kontrolü ===");
-  const targetDbUrl = process.env.TEST_DATABASE_URL || env.DATABASE_URL;
+  const targetDbUrl = process.env.TEST_DATABASE_URL;
+  if (!targetDbUrl) {
+    console.log("[ATLANDI] Ayrı bir TEST_DATABASE_URL tanımlayın.");
+    process.exitCode = process.env.REQUIRE_REAL_POSTGRES === "true" ? 1 : 0;
+    return;
+  }
+  if (process.env.DATABASE_URL) {
+    const app = new URL(process.env.DATABASE_URL);
+    const test = new URL(targetDbUrl);
+    if (app.pathname === test.pathname && app.host === test.host) {
+      throw new Error("Testler için ayrı bir veritabanı kullanın.");
+    }
+  }
   const probe = await checkPostgresPortReachable(targetDbUrl);
 
   if (!probe.reachable) {

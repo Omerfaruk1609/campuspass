@@ -390,8 +390,8 @@ NODE_ENV=development
 PORT=3001
 
 # PostgreSQL Bağlantı Adresi (Prisma ORM)
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/campuspass?schema=public"
-TEST_DATABASE_URL="postgresql://postgres:postgres@localhost:5432/campuspass_test?schema=public"
+DATABASE_URL="postgresql://campuspass_app:APP_PASSWORD@localhost:5432/campuspass?schema=public"
+TEST_DATABASE_URL="postgresql://campuspass_test_user:TEST_PASSWORD@localhost:5432/campuspass_test?schema=public"
 REQUIRE_REAL_POSTGRES="false"
 
 # Monad Testnet Blokzincir Ayarları (Salt-Okunur RPC — Private Key Gerekmez)
@@ -445,7 +445,7 @@ Tüm commit geçmişi (`git log --all -p`) üzerinde regex ve string desenleriyl
    * `0x12C8B599b2c34dB66Ba942Da818f056Ae6B1a8da` (Canlı Monad Testnet CampusPass sözleşme adresi). Bu değer kamuya açık (public) dağıtım adresidir; gizli bilgi değildir.
    * `0xaf95f25446a2f2777d8cf3897d859058a9baff5d55bd4234b515e4023c255ed4` (Kamuya açık deployment işlem özeti / tx hash).
 3. **Veritabanı URL'si:**
-   * Geçmişte ve örnek dosyalarda yalnızca yerel Docker geliştirme konteynerine ait varsayılan kimlik bilgisi (`postgresql://postgres:postgres@localhost:5432/...`) yer almaktadır. Üretim veritabanı parolası bulunmamaktadır.
+   * Geçmişte ve örnek dosyalarda yalnızca yerel Docker geliştirme konteynerine ait varsayılan kimlik bilgisi (`postgresql://user:REPLACE_ME@localhost:5432/...`) yer almaktadır. Üretim veritabanı parolası bulunmamaktadır.
 4. **Oturum Sırrı (`SESSION_SECRET`):**
    * Örnek dosyalarda yalnızca yer tutucu (`degistirin-en-az-32-karakterlik...`) bulunmaktadır.
    * `server/src/utils/env.js` içerisinde üretim ortamı muhafazası (`loadAndValidateEnv`) aktif olup, `NODE_ENV=production` durumunda varsayılan geliştirme sırrını reddetmektedir.
@@ -456,7 +456,7 @@ Tüm commit geçmişi (`git log --all -p`) üzerinde regex ve string desenleriyl
 
 * **Blokzincir Özel Anahtarları:** Git geçmişine herhangi bir gerçek özel anahtar (`private key`) eklenmediği için blokzincir hesabı döndürme (rotation) işlemi **gerekli değildir**.
 * **Monad Testnet Akıllı Sözleşmesi:** Sözleşme adresi halka açık testnet sözleşmesidir; yeniden dağıtım veya anahtar iptali **gerekmemektedir**.
-* **Yerel PostgreSQL Kimlikleri:** `postgres:postgres` bilgisi yalnızca yerel Docker geliştirme ortamı içindir. Canlı üretime (production) geçildiğinde güvenli, rastgele üretilmiş bir DB parolası atanmalıdır.
+* **Yerel PostgreSQL Kimlikleri:** Her ortam için ayrı kimlik bilgileri kullanın. Canlı üretime (production) geçildiğinde güvenli, rastgele üretilmiş bir DB parolası atanmalıdır.
 * **SESSION_SECRET:** Üretim dağıtımında bağımsız olarak en az 32 karakterlik rastgele bir sır (`openssl rand -hex 32`) atanmalıdır.
 
 ---
